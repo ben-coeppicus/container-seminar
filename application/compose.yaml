@@ -1,0 +1,22 @@
+services:
+  frontend:
+    image: ben-coeppicus:v2
+    ports:
+      - 8181:8080
+    networks:
+      - edge
+  backend:
+    image: ben-coeppicus:v2
+    networks:
+      - edge
+      - data
+  database:
+    image: ben-coeppicus:v2
+    networks:
+      - data
+
+networks:
+  edge:
+    driver: bridge
+  data:
+    driver: bridge
