@@ -5,15 +5,21 @@ services:
       - 8181:8080
     networks:
       - edge
+    volumes:
+      - ./content/frontend.html:/var/www/html/index.html:ro
   backend:
     image: ben-coeppicus:v2
     networks:
       - edge
       - data
+    volumes:
+      - ./content/backend.html:/var/www/html/index.html:ro
   database:
     image: ben-coeppicus:v2
     networks:
       - data
+    volumes:
+      - ./content/database.html:/var/www/html/index.html:ro
 
 networks:
   edge:
