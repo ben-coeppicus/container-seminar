@@ -58,7 +58,7 @@ spec:
               kubernetes.io/metadata.name: traefik
       ports:
         - protocol: TCP
-          port: {{ .Values.service.targetPort }}
+          port: 80
   egress:
     - to:
         - podSelector:
@@ -66,7 +66,7 @@ spec:
               app: backend
       ports:
         - protocol: TCP
-          port: {{ .Values.service.targetPort }}
+          port: 80
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -87,7 +87,7 @@ spec:
               app: frontend
       ports:
         - protocol: TCP
-          port: {{ .Values.service.targetPort }}
+          port: 80
   egress:
     - to:
         - podSelector:
@@ -95,7 +95,7 @@ spec:
               app: database
       ports:
         - protocol: TCP
-          port: {{ .Values.service.targetPort }}
+          port: 80
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -115,4 +115,4 @@ spec:
               app: backend
       ports:
         - protocol: TCP
-          port: {{ .Values.service.targetPort }}
+          port: 80
