@@ -15,8 +15,17 @@ spec:
       labels:
         app: {{ .name }}
     spec:
+      volumes:
+        - name: html
+          configMap:
+            name: {{ .name }}-html
       containers:
         - name: {{ .name }}
           image: "{{ $.Values.image.repository }}:{{ $.Values.image.tag }}"
+          volumeMounts:
+            - name: html
+              mountPath: /usr/share/nginx/html/index.html
+              subPath: index.html
+              readOnly: true
 ---
 {{- end }}
